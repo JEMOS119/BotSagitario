@@ -1,8 +1,10 @@
+
+import asyncio
 from telegram import Update
-from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
-from unidecode import unidecode
+from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
 CLAVE_SECRETA = "Deamarante"
+TOKEN = "8346856345:AAFPTtRZ_YJ4BFx265UgOxAldbaqLYImuR0"
 
 async def iniciar(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
@@ -18,9 +20,7 @@ async def procesar_mensaje(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         await update.message.reply_text("❌ Clave incorrecta. Usa /start para intentarlo de nuevo.")
 
-TOKEN = "8346856345:AAFPTtRZ_YJ4BFx265UgOxAldbaqLYImuR0"
-
-if __name__ == "__main__":
+def main():
     app = Application.builder().token(TOKEN).build()
     
     app.add_handler(CommandHandler("start", iniciar))
@@ -28,3 +28,6 @@ if __name__ == "__main__":
     
     print("🤖 Bot en ejecución...")
     app.run_polling()
+
+if __name__ == "__main__":
+    main()
