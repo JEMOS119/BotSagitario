@@ -20,10 +20,11 @@ async def procesar_mensaje(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 TOKEN = "8346856345:AAFPTtRZ_YJ4BFx265UgOxAldbaqLYImuR0"
 
-app = Application.builder().token(TOKEN).build()
-
-app.add_handler(CommandHandler("start", iniciar))
-app.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), procesar_mensaje))
-
-print("🤖 Bot en ejecución...")
-app.run_polling()
+if __name__ == "__main__":
+    app = Application.builder().token(TOKEN).build()
+    
+    app.add_handler(CommandHandler("start", iniciar))
+    app.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), procesar_mensaje))
+    
+    print("🤖 Bot en ejecución...")
+    app.run_polling()

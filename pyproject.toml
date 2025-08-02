@@ -8,6 +8,5 @@ dependencies = [
     "django-python-telegram-bot-adapter>=0.1.3",
     "python-telegram-bot>=22.3",
     "python-telegram-bot-calendar==1.0.5",
-    "telegram>=0.0.1",
     "unidecode>=1.4.0",
 ]
